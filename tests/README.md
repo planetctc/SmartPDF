@@ -4,6 +4,7 @@ Browser checks run against `smartpdf.html` with Playwright (Node 18+ and `playwr
 
 | Script | What it checks |
 | --- | --- |
+| `unlock-311.js` | v3.11 remove password: RC4/AES-128/AES-256 files (with and without object streams) decrypt with the user or owner password, wrong password is refused, Save as keeps the text, batch Remove password zips the unlocked files and lists the wrong-password one. Fixtures in `fixtures/unlock/`. Exits 1 on failure. |
 | `redact-390.js` | v3.9 precise redaction: only covered text / image pixels / form fields removed, rest stays text, secrets not anywhere in the file. Exits 1 on failure. |
 | `calc-390.js` | v3.9 form calculation: fields save as standard calculated PDF fields; filling a calculated PDF fills in the results. Exits 1 on failure. |
 | `pscmd-393.js` | v3.9.3: PowerShell commands over the Windows command-line limit run from a .ps1 file (one-click update failed with "no response"). Exits 1 on failure. |
@@ -22,4 +23,5 @@ node tests/calc-390.js smartpdf.html
 node tests/scan-391.js smartpdf.html
 node tests/pscmd-393.js smartpdf.html
 node tests/v310.js smartpdf.html
+node tests/unlock-311.js smartpdf.html
 ```
